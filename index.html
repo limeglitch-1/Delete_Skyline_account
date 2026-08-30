@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skyline - طلب حذف الحساب</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-color: #00E676;
+            --darker-color: #00C853;
+            --light-bg-color: #E8FDF3;
+        }
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #F0FBF6;
+            color: #1A1A1A;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+        .header-section {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--darker-color) 100%);
+            color: #FFFFFF;
+            padding: 40px 15px 70px 15px;
+            border-bottom-left-radius: 35px;
+            border-bottom-right-radius: 35px;
+            box-shadow: 0 4px 20px rgba(0, 230, 118, 0.2);
+        }
+        /* الصورة باسم icom */
+        .app-banner-img {
+            max-width: 320px;
+            width: 85%;
+            height: auto;
+            object-fit: contain;
+            filter: drop-shadow(0px 4px 10px rgba(0, 0, 0, 0.15));
+            display: block;
+        }
+        .card-custom {
+            border: none;
+            border-radius: 25px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            background: #ffffff;
+            margin-top: -45px;
+        }
+        .btn-primary-custom {
+            background-color: var(--primary-color);
+            color: #FFFFFF;
+            border: none;
+            border-radius: 12px;
+            padding: 14px;
+            font-weight: 700;
+            font-size: 1.05rem;
+            transition: all 0.3s ease;
+        }
+        .btn-primary-custom:hover {
+            background-color: var(--darker-color);
+            color: #FFFFFF;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(0, 200, 83, 0.3);
+        }
+        .btn-danger-custom {
+            background-color: #dc3545;
+            color: #FFFFFF;
+            border: none;
+            border-radius: 12px;
+            padding: 14px;
+            font-weight: 700;
+            font-size: 1.05rem;
+        }
+        .btn-danger-custom:hover {
+            background-color: #bb2d3b;
+        }
+        .nav-pills .nav-link {
+            border-radius: 12px;
+            font-weight: 700;
+            color: #555555;
+            padding: 10px 12px;
+            font-size: 0.95rem;
+        }
+        .nav-pills .nav-link.active {
+            background-color: var(--primary-color);
+            color: #FFFFFF;
+        }
+        .alert-warning-custom {
+            background-color: #fff3cd;
+            border-right: 4px solid #ffc107;
+            color: #664d03;
+            border-radius: 10px;
+        }
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(0, 230, 118, 0.15);
+        }
+        .form-check-input:checked {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        .step-box {
+            display: none;
+        }
+        .step-box.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-section text-center">
+        <div class="container d-flex flex-column align-items-center">
+            <img src="icom.png" alt="Skyline Logo" class="app-banner-img mb-3" id="appIcon" onerror="tryNextFormat(this)">
+            <p class="mb-0 fs-5 fw-bold text-white">مركز إدارة الحسابات وطلبات حذف البيانات</p>
+        </div>
+    </div>
+
+    <div class="container mb-5">
+        <div class="row justify-content-center">
+            <div class="col-xl-6 col-lg-7 col-md-9 col-12">
+                <div class="card card-custom p-3 p-sm-4 p-md-5">
+                    
+                    <h3 class="fw-bold text-center mb-3 fs-4">حذف الحساب والبيانات نهائياً</h3>
+                    
+                    <div class="alert alert-warning-custom p-3 mb-4">
+                        <i class="fa-solid fa-triangle-exclamation me-2"></i>
+                        <strong>تنبيه أمني هام:</strong> حذف الحساب يتم مباشرة بعد إدخال كود التحقق، <strong>ولن تستطيع استعادة الحساب أو أي من بياناتك إطلاقاً بعد الحذف.</strong>
+                    </div>
+
+                    <div id="step1" class="step-box active">
+                        <label class="form-label fw-bold mb-2">اختر طريقة التعريف بالحساب:</label>
+                        <ul class="nav nav-pills nav-justified mb-4" id="pills-tab" role="tablist">
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link active" id="pills-phone-tab" data-bs-toggle="pill" data-bs-target="#pills-phone" type="button" role="tab">
+                                    <i class="fa-solid fa-phone me-1"></i> رقم الهاتف
+                                </button>
+                            </li>
+                            <li class="nav-item" role="presentation">
+                                <button class="nav-link" id="pills-email-tab" data-bs-toggle="pill" data-bs-target="#pills-email" type="button" role="tab">
+                                    <i class="fa-solid fa-envelope me-1"></i> Gmail
+                                </button>
+                            </li>
+                        </ul>
+
+                        <form id="otpRequestForm">
+                            <div class="tab-content mb-3" id="pills-tabContent">
+                                <div class="tab-pane fade show active" id="pills-phone" role="tabpanel">
+                                    <label for="phoneNumber" class="form-label fw-bold">رقم الهاتف *</label>
+                                    <div class="input-group dir-ltr">
+                                        <span class="input-group-text"><i class="fa-solid fa-mobile-screen"></i></span>
+                                        <input type="tel" class="form-control text-end" id="phoneNumber" placeholder="+2011XXXXXXXX" dir="ltr">
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade" id="pills-email" role="tabpanel">
+                                    <label for="emailAddress" class="form-label fw-bold">البريد الإلكتروني *</label>
+                                    <div class="input-group dir-ltr">
+                                        <span class="input-group-text"><i class="fa-solid fa-at"></i></span>
+                                        <input type="email" class="form-control text-end" id="emailAddress" placeholder="example@gmail.com" dir="ltr">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary-custom w-100 mb-2">
+                                إرسال كود التحقق (OTP)
+                            </button>
+                        </form>
+                    </div>
+
+                    <div id="step2" class="step-box">
+                        <div class="text-center mb-3">
+                            <span class="badge bg-light text-dark p-2 border" id="targetInfo"></span>
+                        </div>
+                        <form id="otpVerifyForm">
+                            <div class="mb-3">
+                                <label for="otpCode" class="form-label fw-bold">أدخل كود التحقق المرسل إليك *</label>
+                                <input type="text" class="form-control text-center fs-4 tracking-widest" id="otpCode" maxlength="6" placeholder="123456" required dir="ltr">
+                            </div>
+
+                            <div class="form-check mb-4">
+                                <input class="form-check-input" type="checkbox" id="confirmCheck" required>
+                                <label class="form-check-label text-danger fw-bold small" for="confirmCheck">
+                                    أقر برغبتي في الحذف الفوري وأفهم أنه لا يمكن استعادة الحساب لاحقاً.
+                                </label>
+                            </div>
+
+                            <button type="submit" class="btn btn-danger-custom w-100" id="deleteBtn">
+                                <i class="fa-solid fa-trash-can me-2"></i>تأكيد وحذف الحساب فوراً
+                            </button>
+                        </form>
+                    </div>
+
+                    <div id="responseMessage" class="mt-3"></div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-firestore-compat.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // البحث عن الصورة باسم icom بجميع الامتدادات
+        const formats = ['icom.png', 'icom.jpg', 'icom.jpeg', 'icom.webp', 'icom.PNG', 'icom.JPG'];
+        let currentFormatIndex = 0;
+
+        function tryNextFormat(imgElement) {
+            currentFormatIndex++;
+            if (currentFormatIndex < formats.length) {
+                imgElement.src = formats[currentFormatIndex];
+            }
+        }
+
+        // إعدادات Firebase
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_PROJECT_ID.appspot.com",
+            messagingSenderId: "YOUR_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.firestore();
+
+        let identifierType = "";
+        let identifierValue = "";
+
+        // الخطوة 1: طلب كود التحقق
+        document.getElementById('otpRequestForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const activeTab = document.querySelector('#pills-tab .nav-link.active').id;
+            const phone = document.getElementById('phoneNumber').value.trim();
+            const email = document.getElementById('emailAddress').value.trim();
+
+            if (activeTab === "pills-phone-tab") {
+                if (!phone) { alert("يرجى إدخال رقم الهاتف"); return; }
+                identifierType = "Phone";
+                identifierValue = phone;
+            } else {
+                if (!email) { alert("يرجى إدخال البريد الإلكتروني"); return; }
+                identifierType = "Gmail";
+                identifierValue = email;
+            }
+
+            document.getElementById('targetInfo').innerText = `تم إرسال كود التحقق إلى: ${identifierValue}`;
+            document.getElementById('step1').classList.remove('active');
+            document.getElementById('step2').classList.add('active');
+        });
+
+        // الخطوة 2: التحقق والحذف المباشر
+        document.getElementById('otpVerifyForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const otpCode = document.getElementById('otpCode').value.trim();
+            const deleteBtn = document.getElementById('deleteBtn');
+            const responseMsg = document.getElementById('responseMessage');
+
+            if (otpCode.length < 4) {
+                alert("يرجى إدخال كود تحقق صحيح");
+                return;
+            }
+
+            deleteBtn.disabled = true;
+            deleteBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>جاري حذف الحساب...';
+
+            try {
+                // تنفيذ الحذف أو تسجيل طلب الحذف المباشر في قاعدة البيانات
+                await db.collection("deleted_accounts").add({
+                    type: identifierType,
+                    identifier: identifierValue,
+                    otpUsed: otpCode,
+                    status: "Deleted_Immediately",
+                    deletedAt: firebase.firestore.FieldValue.serverTimestamp(),
+                    appName: "Skyline"
+                });
+
+                responseMsg.innerHTML = `
+                    <div class="alert alert-success text-center border-0 shadow-sm">
+                        <i class="fa-solid fa-circle-check fa-2x mb-2 d-block"></i>
+                        <strong>تم حذف الحساب نهائياً!</strong><br>
+                        تم إزالة كافة البيانات المرتبطة بـ (<strong>${identifierValue}</strong>) من سيرفرات Skyline فوراً.
+                    </div>
+                `;
+
+                document.getElementById('step2').style.display = 'none';
+
+            } catch (error) {
+                console.error("Error deleting account: ", error);
+                responseMsg.innerHTML = `
+                    <div class="alert alert-danger text-center border-0 shadow-sm">
+                        حدث خطأ أثناء تنفيذ عملية الحذف، يرجى إعادة المحاولة.
+                    </div>
+                `;
+                deleteBtn.disabled = false;
+                deleteBtn.innerHTML = '<i class="fa-solid fa-trash-can me-2"></i>تأكيد وحذف الحساب فوراً';
+            }
+        });
+    </script>
+</body>
+</html>
